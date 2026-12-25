@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hintrelay",
-  "version": "0.1.0",
-  "description": "Review a HintRelay issue and draft a focused follow-up question."
+  "version": "0.2.0",
+  "description": "Review feedback in the connected HintRelay project with read-only MCP tools."
 }

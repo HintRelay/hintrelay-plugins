@@ -23,8 +23,14 @@ test("both clients ship a self-contained issue review skill", () => {
   const skills = ["codex", "claude-code"].map(client =>
     read(`${client}/skills/review-issue/SKILL.md`),
   )
-  assert.equal(skills[0], skills[1])
-  assert.match(skills[0], /^---\nname: review-issue\ndescription: .+\n---\n/)
+  for (const skill of skills) assert.match(skill, /^---\nname: review-issue\ndescription: .+\n---\n/)
+})
+
+test("the Codex workflow refers to the read-only MCP tool names", () => {
+  const skill = read("codex/skills/review-issue/SKILL.md")
+  for (const name of ["list_projects", "list_issues", "get_issue"]) {
+    assert.ok(skill.includes(`\`${name}\``))
+  }
 })
 
 test("each client has an independently versioned HintRelay manifest", () => {
