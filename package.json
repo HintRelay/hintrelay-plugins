@@ -1,0 +1,11 @@
+{
+  "name": "hintrelay-plugins",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test shared/*.test.ts"
+  }
+}
